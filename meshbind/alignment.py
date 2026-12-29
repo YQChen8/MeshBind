@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Geometry after multi-view body inference, MeshBind §IV-A."""
 
 from dataclasses import dataclass

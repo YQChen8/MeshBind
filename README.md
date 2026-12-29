@@ -2,7 +2,7 @@
 
 **Point-to-Mesh Binding for Non-Rigid Scene Flow Automatic Annotation**
 
-[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895)
+[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895) · [Noncommercial license](#license)
 
 MeshBind follows LiDAR returns as a human mesh bends between frames. Each return keeps a location on a triangle and an offset in that triangle’s local frame. When a limb rotates, both the surface location and the offset move with it.
 
@@ -165,3 +165,11 @@ The implementation uses float64 geometry internally. Synthetic tests cover rigid
 ## Citation
 
 For the complete author list and publication metadata, use the [arXiv record](https://arxiv.org/abs/2610.12895) or [download the BibTeX entry](https://arxiv.org/bibtex/2610.12895).
+
+## License
+
+The original [MeshBind geometry library and CLI](meshbind/), [tests](tests/) and packaging configuration are available under the [PolyForm Noncommercial License 1.0.0](LICENSE) (`PolyForm-Noncommercial-1.0.0`).
+
+- **Research and reuse.** Noncommercial use, modification and redistribution are permitted under the [full terms](https://polyformproject.org/licenses/noncommercial/1.0.0). The license also specifies permitted uses by educational institutions, public research organizations and other listed organizations regardless of funding source. Include the license or its URL and any required notices with redistributed copies.
+- **Commercial licensing.** For commercial integration or other uses outside those terms, [request separate written permission](https://github.com/YQChen8/MeshBind/issues/new?template=commercial.yml) from the rights holders before use. Issues are public. Provide only a brief, nonconfidential summary. Opening an issue does not grant permission.
+- **Other materials.** The code license excludes the paper, figures, [demo video](media/), datasets and third-party works. Those materials remain subject to their own terms. This repository does not distribute the benchmark implementation.

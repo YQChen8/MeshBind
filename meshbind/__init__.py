@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Array-based geometry for MeshBind."""
 
 from .alignment import Alignment, ViewPrediction, align_view, search_alignment, select_views

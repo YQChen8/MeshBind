@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Run one frame pair from numeric arrays, or inspect a synthetic example."""
 
 import argparse

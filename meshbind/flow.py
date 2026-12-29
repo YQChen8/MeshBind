@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Ego, box and mesh replacement for a frame pair, MeshBind §IV-C."""
 
 from dataclasses import dataclass

@@ -1,5 +1,7 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +9,14 @@ name = "meshbind-geometry"
 version = "0.1.0"
 description = "Point-to-mesh binding and layered scene flow for corresponding meshes"
 readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23", "scipy>=1.10"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2610.12895"
+Repository = "https://github.com/YQChen8/MeshBind"
 
 [tool.setuptools]
 packages = ["meshbind"]

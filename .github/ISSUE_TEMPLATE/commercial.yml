@@ -1,0 +1,27 @@
+name: Commercial licensing inquiry
+description: Start a conversation about a separate license for the MeshBind geometry code.
+title: "[Licensing] MeshBind geometry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out personal contact information, customer names,
+        technical secrets, datasets, prices and confidential terms.
+        A maintainer can coordinate a private follow-up if needed.
+        Opening this issue does not grant a license.
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Intended use
+      options:
+        - Product integration
+        - Hosted service
+        - Redistribution
+        - Other licensing inquiry
+    validations:
+      required: true
+  - type: textarea
+    id: overview
+    attributes:
+      label: Public summary
+      description: A short nonconfidential overview, optionally including the relevant release or commit.
