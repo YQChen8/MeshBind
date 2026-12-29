@@ -30,9 +30,9 @@ A moving car and a walking person can have the same average speed. A single rigi
 
 ### Explore the benchmark interface
 
-[![SUScape-Flow Benchmark video preview with a pedestrian mesh and LiDAR returns](media/benchmark-preview.jpg)](https://raw.githubusercontent.com/YQChen8/MeshBind/main/media/benchmark-tour.mp4)
+[![SUScape-Flow Benchmark video preview with a pedestrian mesh and LiDAR returns](media/benchmark-preview.jpg)](https://yqchen8.github.io/YQChen8/?lang=en#benchmark)
 
-**[Watch the 31-second tour](https://raw.githubusercontent.com/YQChen8/MeshBind/main/media/benchmark-tour.mp4)** · [Video file](media/benchmark-tour.mp4) · [Evaluation protocol](https://arxiv.org/html/2610.12895v1#S5.SS2)
+**[Watch the 31-second tour](https://yqchen8.github.io/YQChen8/?lang=en#benchmark)** · [Download MP4](https://raw.githubusercontent.com/YQChen8/MeshBind/main/media/benchmark-tour.mp4) · [Evaluation protocol](https://arxiv.org/html/2610.12895v1#S5.SS2)
 
 The video shows the leaderboard, comparisons across training settings and the scene viewer. Follow a pedestrian in the point cloud, inspect the mesh and compare the projected motion with the camera view. For results, see Tables I and II in the paper. They separate zero-shot evaluation from fine-tuning and training from scratch. The clip is a silent interface walkthrough. The benchmark implementation and submissions are not distributed here.
 
