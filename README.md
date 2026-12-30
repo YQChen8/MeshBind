@@ -2,7 +2,7 @@
 
 **Point-to-Mesh Binding for Non-Rigid Scene Flow Automatic Annotation**
 
-[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895) · [Noncommercial license](#license)
+[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [SF-Studio annotation tool](https://github.com/YQChen8/SF-Studio) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895) · [Noncommercial license](#license)
 
 MeshBind follows LiDAR returns as a human mesh bends between frames. Each return keeps a location on a triangle and an offset in that triangle’s local frame. When a limb rotates, both the surface location and the offset move with it.
 
@@ -10,7 +10,7 @@ MeshBind follows LiDAR returns as a human mesh bends between frames. Each return
 
 *Figure 2 from the [paper](https://arxiv.org/html/2610.12895v1). The top row follows a return from alignment through mesh recovery. The bottom row shows the three motion layers and their review in SF-Studio.*
 
-This repository implements the geometry in [Sections IV-A to IV-C](https://arxiv.org/html/2610.12895v1#S4) on CPU. Start with camera-space mesh predictions or meshes already aligned to LiDAR. The NumPy/SciPy library covers [alignment](meshbind/alignment.py), [binding](meshbind/binding.py) and [layered flow](meshbind/flow.py). Body-model inference, trained weights, SF-Studio, datasets and the evaluation service are separate from this release.
+This repository implements the geometry in [Sections IV-A to IV-C](https://arxiv.org/html/2610.12895v1#S4) on CPU. Start with camera-space mesh predictions or meshes already aligned to LiDAR. The NumPy/SciPy library covers [alignment](meshbind/alignment.py), [binding](meshbind/binding.py) and [layered flow](meshbind/flow.py). Use the [SF-Studio editor](#review-annotations-in-sf-studio) to inspect and correct a result. The body estimator, trained models, datasets and benchmark service are separate from this geometry package.
 
 ## SUScape-Flow Benchmark
 
@@ -55,6 +55,30 @@ flow (m)
  [ 0.5  0.   0. ]
  [-1.   0.   0. ]]
 ```
+
+## Review annotations in SF-Studio
+
+[**Open the editor repository**](https://github.com/YQChen8/SF-Studio) · [中文指南](https://github.com/YQChen8/SF-Studio/blob/main/README.zh-CN.md) · [Camera calibration](https://github.com/YQChen8/SF-Studio#check-camera-calibration) · [Server API](https://github.com/YQChen8/SF-Studio/blob/main/server/README.md#editor-api)
+
+[![The SF-Studio editor shows a synthetic pedestrian, the camera projection and scene flow for a passing car](https://raw.githubusercontent.com/YQChen8/SF-Studio/main/docs/studio.png)](https://github.com/YQChen8/SF-Studio)
+
+*The [two-frame demo](https://github.com/YQChen8/SF-Studio/blob/main/examples/create_demo.py) generates all points, images, meshes and poses locally. Select pedestrian 1 and press **M** to align its mesh. The camera panel also lets you inspect projections and download updated extrinsics.*
+
+To recompute motion after editing, set up the [SF-Studio demo](https://github.com/YQChen8/SF-Studio#run-the-demo) in a sibling directory. In the MeshBind environment run the [local object service](meshbind/studio.py) from this directory.
+
+```bash
+python -m meshbind.studio --faces ../SF-Studio/public/models/mhr_faces.json
+```
+
+In a second terminal, activate the SF-Studio environment and start its server from the SF-Studio directory. Stop any read-only instance first.
+
+```bash
+SAM3DB_API_URL=http://127.0.0.1:8091 python server/main.py --data-root examples/data --save yes
+```
+
+The CPU service listens on the loopback interface and accepts `POST /sceneflow/object`. Each request supplies one object’s points, source and target vertices, category and binding distance. Both meshes must share the triangle order used by the editor. The service returns object-local `bound_rows` and displacements. The editor preserves existing vectors for rejected points and collapsed faces. The endpoint has no ego poses or box tracks. Use [the frame-pair API](#compute-a-frame-pair) to calculate all three layers from scratch.
+
+This adapter implements the public object protocol with the geometry in this repository. SF-Studio runs separately and retains [its own license](https://github.com/YQChen8/SF-Studio/blob/main/LICENSE).
 
 ## Bind once and recover across frames
 
@@ -168,7 +192,7 @@ For the complete author list and publication metadata, use the [arXiv record](ht
 
 ## License
 
-The original [MeshBind geometry library and CLI](meshbind/), [tests](tests/) and packaging configuration are available under the [PolyForm Noncommercial License 1.0.0](LICENSE) (`PolyForm-Noncommercial-1.0.0`).
+The original [MeshBind geometry library, CLI and local service](meshbind/), [tests](tests/) and packaging configuration are available under the [PolyForm Noncommercial License 1.0.0](LICENSE) (`PolyForm-Noncommercial-1.0.0`).
 
 - **Research and reuse.** Noncommercial use, modification and redistribution are permitted under the [full terms](https://polyformproject.org/licenses/noncommercial/1.0.0). The license also specifies permitted uses by educational institutions, public research organizations and other listed organizations regardless of funding source. Include the license or its URL and any required notices with redistributed copies.
 - **Commercial licensing.** For commercial integration or other uses outside those terms, [request separate written permission](https://github.com/YQChen8/MeshBind/issues/new?template=commercial.yml) from the rights holders before use. Issues are public. Provide only a brief, nonconfidential summary. Opening an issue does not grant permission.
