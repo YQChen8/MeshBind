@@ -2,7 +2,7 @@
 
 **Point-to-Mesh Binding for Non-Rigid Scene Flow Automatic Annotation**
 
-[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [SF-Studio annotation tool](https://github.com/YQChen8/SF-Studio) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895) · [Noncommercial license](#license)
+[Preprint · arXiv 2026](https://arxiv.org/abs/2610.12895) · [PDF](https://arxiv.org/pdf/2610.12895) · [SF-Studio annotation tool](https://github.com/YQChen8/SF-Studio) · [Editor setup](#review-annotations-in-sf-studio) · [Benchmark & video](#suscape-flow-benchmark) · [Quick start](#quick-start) · [BibTeX](https://arxiv.org/bibtex/2610.12895) · [Noncommercial license](#license)
 
 MeshBind follows LiDAR returns as a human mesh bends between frames. Each return keeps a location on a triangle and an offset in that triangle’s local frame. When a limb rotates, both the surface location and the offset move with it.
 
@@ -58,27 +58,34 @@ flow (m)
 
 ## Review annotations in SF-Studio
 
-[**Open the editor repository**](https://github.com/YQChen8/SF-Studio) · [中文指南](https://github.com/YQChen8/SF-Studio/blob/main/README.zh-CN.md) · [Camera calibration](https://github.com/YQChen8/SF-Studio#check-camera-calibration) · [Server API](https://github.com/YQChen8/SF-Studio/blob/main/server/README.md#editor-api)
+[**SF-Studio · SUSTechPOINTS editor**](https://github.com/YQChen8/SF-Studio) · [中文指南](https://github.com/YQChen8/SF-Studio/blob/main/README.zh-CN.md) · [Camera calibration](https://github.com/YQChen8/SF-Studio#check-camera-calibration) · [Deployment](https://github.com/YQChen8/SF-Studio/blob/main/doc/deploy_server.md) · [Docker](https://github.com/YQChen8/SF-Studio/blob/main/doc/docker.md) · [Server API](https://github.com/YQChen8/SF-Studio/blob/main/server/README.md#editor-api)
 
-[![The SF-Studio editor shows a synthetic pedestrian, the camera projection and scene flow for a passing car](https://raw.githubusercontent.com/YQChen8/SF-Studio/main/docs/studio.png)](https://github.com/YQChen8/SF-Studio)
+[![A pedestrian mesh and scene-flow vectors in the original SUSTechPOINTS editor, alongside the front camera and orthographic views](https://raw.githubusercontent.com/YQChen8/SF-Studio/c03bcd46703ac1575c42e6d269a3352e1f986325/docs/studio.png)](https://github.com/YQChen8/SF-Studio#run-the-demo)
 
-*The [two-frame demo](https://github.com/YQChen8/SF-Studio/blob/main/examples/create_demo.py) generates all points, images, meshes and poses locally. Select pedestrian 1 and press **M** to align its mesh. The camera panel also lets you inspect projections and download updated extrinsics.*
+*The [two-frame demo](https://github.com/YQChen8/SF-Studio/blob/main/examples/create_demo.py) generates the images, point clouds, meshes and poses locally. Use **⋮ → Experimental → Camera-LiDAR calibration** to review projected points and boxes. Double-click the calibration matrix to download the adjusted parameters.*
 
-To recompute motion after editing, set up the [SF-Studio demo](https://github.com/YQChen8/SF-Studio#run-the-demo) in a sibling directory. In the MeshBind environment run the [local object service](meshbind/studio.py) from this directory.
+### Recompute flow after a mesh edit
+
+Follow the [editor quick start](https://github.com/YQChen8/SF-Studio#run-the-demo) in a sibling directory named `SF-Studio`. The editor uses the original React Scripts and CherryPy workflow. It can display existing annotations on its own. To recompute an object's flow, start the [CPU service](meshbind/studio.py) from the MeshBind repository with the same triangle table as the editor.
 
 ```bash
 python -m meshbind.studio --faces ../SF-Studio/public/models/mhr_faces.json
 ```
 
-In a second terminal, activate the SF-Studio environment and start its server from the SF-Studio directory. Stop any read-only instance first.
+In a second terminal, stop the read-only editor, activate its Python environment and run these commands from `SF-Studio/`. Enable writes only on the demo or a backed-up copy of your data.
 
 ```bash
-SAM3DB_API_URL=http://127.0.0.1:8091 python server/main.py --data-root examples/data --save yes
+python examples/check_meshbind.py
+SAM3DB_API_URL=http://127.0.0.1:8091 python main.py --data-root examples/data --save yes
 ```
 
-The CPU service listens on the loopback interface and accepts `POST /sceneflow/object`. Each request supplies one object’s points, source and target vertices, category and binding distance. Both meshes must share the triangle order used by the editor. The service returns object-local `bound_rows` and displacements. The editor preserves existing vectors for rejected points and collapsed faces. The endpoint has no ego poses or box tracks. Use [the frame-pair API](#compute-a-frame-pair) to calculate all three layers from scratch.
+1. Open [frame 000001](http://127.0.0.1:8080/?scene=studio_demo&frame=000001), close **Output** and wait for the next frame to load.
+2. Under **⋮**, turn on **Enable scene flow** and select **Scene Flow → Flow display → Arrows**. Select **Pedestrian 1** and enable **source mesh**.
+3. Press **M**, drag a translation handle and press **M** three more times to cycle through rotation, scale and exit. After both saves finish, refresh to inspect the new vectors. See [saving and retries](https://github.com/YQChen8/SF-Studio/blob/main/webapp/README.md#use-the-original-controls) if a step fails.
 
-This adapter implements the public object protocol with the geometry in this repository. SF-Studio runs separately and retains [its own license](https://github.com/YQChen8/SF-Studio/blob/main/LICENSE).
+The CPU service accepts `POST /sceneflow/object` on loopback. It uses one object's points, source and target vertices, category and binding distance. Both meshes must share the same face table and vertex order. The service returns object-local `bound_rows` and displacements. The editor preserves existing vectors for rejected points and collapsed faces. For ego motion and box tracks, use the [frame-pair API](#compute-a-frame-pair).
+
+The two programs run separately. The editor retains [its own GPL v3 license](https://github.com/YQChen8/SF-Studio/blob/main/LICENSE). The MeshBind geometry and CPU service follow the [terms below](#license).
 
 ## Bind once and recover across frames
 
